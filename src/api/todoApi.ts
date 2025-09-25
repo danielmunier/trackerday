@@ -49,6 +49,7 @@ export const createTodo = async (todoData: CreateTodoRequest): Promise<Todo> => 
     createdAt: new Date(),
     updatedAt: new Date(),
     dueDate: todoData.dueDate,
+    folderId: todoData.folderId,
   };
   
   todos.push(newTodo);
@@ -79,6 +80,17 @@ export const getTodos = async (filters?: TodoFilters): Promise<Todo[]> => {
         todo.title.toLowerCase().includes(searchTerm) ||
         todo.description?.toLowerCase().includes(searchTerm)
       );
+    }
+    
+    // Filter by folder
+    if (filters.folderId !== undefined) {
+      if (filters.folderId === null) {
+        // Show todos without folders
+        todos = todos.filter(todo => !todo.folderId);
+      } else {
+        // Show todos in specific folder
+        todos = todos.filter(todo => todo.folderId === filters.folderId);
+      }
     }
   }
   

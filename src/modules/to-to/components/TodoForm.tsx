@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 
 interface TodoFormProps {
-  onSubmit: (todoData: { title: string }) => void;
+  onSubmit: (todoData: { title: string; folderId?: string }) => void;
 }
 
 const TodoForm: React.FC<TodoFormProps> = ({ onSubmit }) => {
@@ -19,12 +19,6 @@ const TodoForm: React.FC<TodoFormProps> = ({ onSubmit }) => {
     }
   };
 
-  const handleKeyPress = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
-      e.preventDefault();
-      handleSubmit(e);
-    }
-  };
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
@@ -44,6 +38,7 @@ const TodoForm: React.FC<TodoFormProps> = ({ onSubmit }) => {
           </svg>
         </div>
       </div>
+
 
 
       {/* Quick Add Hint */}

@@ -6,6 +6,7 @@ interface TodoItemProps {
   onUpdate: (id: string, updates: Partial<Todo>) => void;
   onDelete: (id: string) => void;
   onToggleCompleted: (id: string, completed: boolean) => void;
+  onMoveToFolder?: (todoId: string, folderId: string | null) => void;
 }
 
 const TodoItem: React.FC<TodoItemProps> = ({
@@ -13,9 +14,11 @@ const TodoItem: React.FC<TodoItemProps> = ({
   onUpdate,
   onDelete,
   onToggleCompleted,
+  onMoveToFolder,
 }) => {
   const [isEditing, setIsEditing] = useState(false);
   const [editTitle, setEditTitle] = useState(todo.title);
+  const [isDragging, setIsDragging] = useState(false);
 
   const handleSave = () => {
     if (editTitle.trim()) {
@@ -42,11 +45,26 @@ const TodoItem: React.FC<TodoItemProps> = ({
   const isOverdue =
     todo.dueDate && new Date(todo.dueDate) < new Date() && !todo.completed;
 
+  const handleDragStart = (e: React.DragEvent) => {
+    setIsDragging(true);
+    e.dataTransfer.setData('text/plain', todo.id);
+    e.dataTransfer.effectAllowed = 'move';
+  };
+
+  const handleDragEnd = () => {
+    setIsDragging(false);
+  };
+
   return (
     <div
-      className={`group relative    rounded-lg p-1  transition-all duration-200  ${
+      draggable={!!onMoveToFolder}
+      onDragStart={handleDragStart}
+      onDragEnd={handleDragEnd}
+      className={`group relative rounded-lg p-1 transition-all duration-200 ${
         todo.completed ? "opacity-70" : ""
-      } ${isOverdue ? "border-red-500/50 bg-red-500/5" : ""}`}
+      } ${isOverdue ? "border-red-500/50 bg-red-500/5" : ""} ${
+        isDragging ? "opacity-50 scale-95" : ""
+      } ${onMoveToFolder ? "cursor-move" : ""}`}
     >
       <div className="flex items-start gap-3">
         {/* Checkbox */}

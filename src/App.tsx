@@ -5,6 +5,10 @@ import MainMenu from "./components/MainMenu";
 import SectionHeader from "./components/SectionHeader";
 import "./App.css";
 
+
+
+
+
 function App() {
   const [isExpanded, setIsExpanded] = useState(false);
   const [currentSection, setCurrentSection] = useState<string | null>(null);
@@ -82,10 +86,11 @@ function App() {
     }
   };
 
+
   return (
     <div className="w-full h-full flex flex-row relative overflow-hidden bg-zinc-900/80">
         <div 
-          className={`bg-zinc-900/80  h-full cursor-pointer flex items-center justify-center transition-all duration-200 ease-out z-50 ${isExpanded ? 'w-[40px] h-14 rounded-l-md' : 'w-[50px] h-18 rounded-l-lg'}`}
+          className={`bg-zinc-900/80  h-full cursor-pointer flex items-center justify-center transition-all duration-200 ease-out z-50 ${isExpanded ? 'w-[60px] h-16 rounded-l-md' : 'w-[60px] h-20 rounded-l-lg'}`}
           onClick={toggleExpanded}
         >
           <div className="flex flex-col items-center gap-1 text-white font-semibold [writing-mode:vertical-lr] [text-orientation:mixed]">
@@ -95,8 +100,8 @@ function App() {
         </div>
 
       {/* Conteúdo da janela - apenas quando expandido */}
-      <div className={`main-blur rounded-r-lg border-l border-white/20 min-w-0 transition-all duration-200 ease-in-out p-2 h-full ${isExpanded ? 'w-[280px] opacity-100 pointer-events-auto' : 'w-0 opacity-0 pointer-events-none'}`}>
-        <div className="w-full h-[200px] cursor-move select-none app-container scrollbar-thin scrollbar-thumb-white/20 scrollbar-track-white/10">
+      <div className={`main-blur rounded-r-lg border-l border-white/20 min-w-0 transition-all duration-200 ease-in-out p-2 h-full ${isExpanded ? 'w-[450px] opacity-100 pointer-events-auto' : 'w-0 opacity-0 pointer-events-none'}`}>
+        <div className="w-full h-[350px] cursor-move select-none app-container scrollbar-thin scrollbar-thumb-white/20 scrollbar-track-white/10">
           {renderCurrentSection()}
         </div>
       </div>

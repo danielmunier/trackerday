@@ -3,6 +3,7 @@ import { Todo, TodoFilters } from '../../../types/todo';
 import { getTodos, createTodo, updateTodo, deleteTodo } from '../../../api/todoApi';
 import TodoItem from './TodoItem';
 import TodoForm from './TodoForm';
+import TodoListWithFolders from './TodoListWithFolders';
 
 const TodoList: React.FC = () => {
   const [todos, setTodos] = useState<Todo[]>([]);
@@ -85,45 +86,7 @@ const TodoList: React.FC = () => {
   };
 
 
-  return (
-    <div className="w-full min-h-full flex flex-col  enhanced-blur rounded-lg">
-      {/* Stats */}
-
-      {/* Add Todo Form */}
-      <div className="mb-2">
-        <TodoForm onSubmit={handleCreateTodo} />
-      </div>
-
-      {/* Todo List */}
-      <div className="flex-1 todo-scroll-container" style={{ maxHeight: '280px' }}>
-        {loading ? (
-          <div className="flex items-center justify-center py-8">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-white"></div>
-          </div>
-        ) : todos.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-8 text-white/50">
-            <svg className="w-12 h-12 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-            </svg>
-            <p className="text-sm">No tasks yet</p>
-            <p className="text-xs mt-1">Create your first task above</p>
-          </div>
-        ) : (
-          <div className="space-y-2">
-            {todos.map((todo) => (
-              <TodoItem
-                key={todo.id}
-                todo={todo}
-                onUpdate={handleUpdateTodo}
-                onDelete={handleDeleteTodo}
-                onToggleCompleted={toggleCompleted}
-              />
-            ))}
-          </div>
-        )}
-      </div>
-    </div>
-  );
+  return <TodoListWithFolders />;
 };
 
 export default TodoList;
